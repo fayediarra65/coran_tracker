@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🕌 Mon Parcours Coranique - Tracker Islamique</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 50%, #E0F2F1 100%);
+            min-height: 100vh;
+            padding: 20px;
+            direction: ltr;
+        }
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: #FAFFF8;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(46, 125, 50, 0.15);
+            padding: 30px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 40px;
+            background: linear-gradient(135deg, #66BB6A 0%, #43A047 100%);
+            border-radius: 15px;
+            color: white;
+            position: relative;
+        }
+        .arabic-header {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            font-weight: normal;
+            letter-spacing: 2px;
+        }
+        .header h1 { font-size: 2em; margin-bottom: 10px; }
+        .header .subtitle { font-size: 1.1em; opacity: 0.95; margin-top: 10px; }
+        
+        .quote-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #66BB6A;
+            margin-bottom: 25px;
+            font-style: italic;
+            color: #2E7D32;
+            box-shadow: 0 2px 8px rgba(46, 125, 50, 0.1);
+        }
+        .quote-box::before {
+            content: '💚 ';
+            margin-right: 8px;
+        }
+        
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.1);
+            border-top: 4px solid #66BB6A;
+            text-align: center;
+        }
+        .stat-card .icon { font-size: 2.5em; margin-bottom: 10px; }
+        .stat-card .number {
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #2E7D32;
+            margin-bottom: 5px;
+        }
+        .stat-card .label {
+            color: #558B2F;
+            font-size: 0.95em;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #C8E6C9;
+            flex-wrap: wrap;
+        }
+        .tab {
+            padding: 12px 25px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            color: #558B2F;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        .tab.active { 
+            color: #2E7D32; 
+            border-bottom-color: #66BB6A;
+            background: #F1F8E9;
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        .section-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.1);
+            margin-bottom: 25px;
+            border-left: 5px solid #66BB6A;
+        }
+        .section-title {
+            font-size: 1.5em;
+            color: #2E7D32;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .progress-container {
+            background: #E8F5E9;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .progress-bar-wrapper {
+            background: #C8E6C9;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #66BB6A 0%, #43A047 100%);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .sourate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .sourate-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #C8E6C9;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .sourate-card:hover {
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.2);
+            transform: translateY(-3px);
+            border-color: #66BB6A;
+        }
+        .sourate-card.completed {
+            background: #E8F5E9;
+            border-color: #66BB6A;
+        }
+        .sourate-card.in-progress {
+            background: #FFF9C4;
+            border-color: #FDD835;
+        }
+        .sourate-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .sourate-number {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #66BB6A;
+        }
+        .sourate-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #2E7D32;
+            margin-bottom: 8px;
+        }
+        .sourate-verses {
+            color: #558B2F;
+            font-size: 0.9em;
+        }
+        .sourate-status {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        .status-completed { background: #66BB6A; color: white; }
+        .status-progress { background: #FDD835; color: #6B4532; }
+        .status-pending { background: #E0E0E0; color: #666; }
+        .status-revision { background: #81C784; color: white; }
+        
+        .monthly-plan {
+            background: #F1F8E9;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .monthly-plan h3 {
+            color: #2E7D32;
+            margin-bottom: 15px;
+        }
+        .month-item {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border-left: 4px solid #66BB6A;
+        }
+        .month-header {
+            font-weight: bold;
+            color: #2E7D32;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        .month-sourates {
+            display: grid;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .month-sourate-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: #F1F8E9;
+            border-radius: 8px;
+        }
+        
+        .daily-plan {
+            background: #F1F8E9;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .daily-plan h3 {
+            color: #2E7D32;
+            margin-bottom: 15px;
+        }
+        .daily-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid #66BB6A;
+        }
+        .daily-item .time {
+            font-weight: bold;
+            color: #66BB6A;
+            font-size: 1.1em;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .form-group { display: flex; flex-direction: column; gap: 5px; }
+        .form-group label { 
+            font-weight: 600; 
+            color: #2E7D32; 
+            font-size: 0.9em;
+        }
+        .form-input, .form-select, .form-textarea {
+            padding: 12px;
+            border: 2px solid #C8E6C9;
+            border-radius: 10px;
+            font-size: 1em;
+            background: white;
+        }
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #66BB6A;
+        }
+        .form-textarea { min-height: 80px; resize: vertical; }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #66BB6A 0%, #43A047 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1em;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-right: 10px;
+        }
+        .btn-primary:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+        }
+        
+        .btn-small {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .btn-done { background: #66BB6A; color: white; }
+        .btn-check { background: #81C784; color: white; }
+        .btn-delete { background: #EF5350; color: white; }
+        .btn-small:hover { transform: scale(1.05); }
+        
+        .links-section {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #C8E6C9;
+        }
+        .link-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: #F1F8E9;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: all 0.2s;
+        }
+        .link-item:hover {
+            background: #E8F5E9;
+            transform: translateX(5px);
+        }
+        .link-item a {
+            color: #2E7D32;
+            text-decoration: none;
+            font-weight: 600;
+            flex: 1;
+        }
+        .link-item a:hover {
+            color: #66BB6A;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #66BB6A 0%, #43A047 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(46, 125, 50, 0.4);
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #81C784;
+            font-style: italic;
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            border: 2px solid #66BB6A;
+            background: white;
+            color: #66BB6A;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: all 0.2s;
+        }
+        .filter-btn:hover { transform: scale(1.05); }
+        .filter-btn.active { 
+            background: #66BB6A;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .sourate-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="arabic-header">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</div>
+            <h1>🕌 Mon Parcours Coranique</h1>
+            <p class="subtitle">De An-Nās (114) à Al-Mulk (67) • 4 Sourates par mois</p>
+        </div>
+
+        <div class="quote-box">
+            "Celui qui lit une lettre du Livre d'Allah aura une bonne action et la bonne action compte dix fois."
+            <br><em>- Hadith rapporté par At-Tirmidhi</em>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="icon">📖</div>
+                <div class="number" id="souraCompleted">2/48</div>
+                <div class="label">Sourates maîtrisées</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">✨</div>
+                <div class="number" id="versesLearned">10</div>
+                <div class="label">Versets appris</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">📘</div>
+                <div class="number" id="akhdariProgress">4/63</div>
+                <div class="label">Al-Akhdari (pages)</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">🔥</div>
+                <div class="number" id="daysStreak">0</div>
+                <div class="label">Jours consécutifs</div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('dashboard')">📊 Dashboard</button>
+            <button class="tab" onclick="switchTab('sourates')">📖 Sourates (114-67)</button>
+            <button class="tab" onclick="switchTab('monthly')">📅 Planning Mensuel</button>
+            <button class="tab" onclick="switchTab('planning')">📅 Planning Quotidien</button>
+            <button class="tab" onclick="switchTab('studies')">📚 Études (Akhdari, Tafsir, Fiqh)</button>
+            <button class="tab" onclick="switchTab('links')">🎧 Oustaz & Ressources</button>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="tab-content active">
+            <div class="section-box">
+                <div class="section-title">🎯 Objectif: Maîtriser les sourates 114 à 67</div>
+                <div class="progress-container">
+                    <h3 style="color: #2E7D32; margin-bottom: 10px;">Progression générale</h3>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar" id="mainProgressBar" style="width: 4%">4%</div>
+                    </div>
+                    <p style="color: #558B2F; text-align: center;">
+                        2 sourates maîtrisées • 46 restantes • À votre rythme (4 sourates/mois)
+                    </p>
+                </div>
+            </div>
+
+            <div class="quote-box">
+                "Les meilleurs d'entre vous sont ceux qui apprennent le Coran et l'enseignent."
+                <br><em>- Hadith rapporté par Al-Bukhari</em>
+            </div>
+
+            <div class="section-box">
+                <div class="section-title">📅 Plan d'aujourd'hui</div>
+                <div class="daily-plan">
+                    <div class="daily-item">
+                        <div>
+                            <div style="font-weight: 600; color: #2E7D32;">📖 Apprentissage</div>
+                            <div style="font-size: 0.9em; color: #558B2F;">5 versets de Al-Masad (111)</div>
+                        </div>
+                        <button class="btn-small btn-check" onclick="markDailyDone('learning')">✓ Fait</button>
+                    </div>
+                    <div class="daily-item">
+                        <div>
+                            <div style="font-weight: 600; color: #2E7D32;">🔄 Révision</div>
+                            <div style="font-size: 0.9em; color: #558B2F;">An-Nās (114) et Al-Ikhlāṣ (112)</div>
+                        </div>
+                        <button class="btn-small btn-check" onclick="markDailyDone('revision')">✓ Fait</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SOURATES -->
+        <div id="sourates" class="tab-content">
+            <div class="section-box">
+                <div class="section-title">📖 Liste complète des sourates (114-67)</div>
+                <div class="quote-box" style="margin-bottom: 20px;">
+                    "Récitez le Coran, car il viendra le Jour de la Résurrection comme intercesseur pour les siens."
+                    <br><em>- Hadith rapporté par Muslim</em>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <button class="filter-btn active" onclick="filterSourates('all')">Toutes</button>
+                    <button class="filter-btn" onclick="filterSourates('completed')">✅ Maîtrisées</button>
+                    <button class="filter-btn" onclick="filterSourates('progress')">📚 En cours</button>
+                    <button class="filter-btn" onclick="filterSourates('pending')">⏳ À venir</button>
+                </div>
+                
+                <div class="sourate-grid" id="souratesList"></div>
+            </div>
+        </div>
+
+        <!-- PLANNING MENSUEL -->
+        <div id="monthly" class="tab-content">
+            <div class="section-box">
+                <div class="section-title">📅 Planning Mensuel - 4 Sourates par Mois</div>
+                
+                <div class="quote-box">
+                    "Et récite le Coran, lentement et clairement."
+                    <br><em>- Sourate Al-Muzzammil (73:4)</em>
+                </div>
+
+                <div class="progress-container">
+                    <h3 style="color: #2E7D32;">📊 Progression mensuelle</h3>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar" id="monthlyProgressBar" style="width: 0%">0/12 mois</div>
+                    </div>
+                    <p style="color: #558B2F; text-align: center; margin-top: 10px;">
+                        12 mois pour compléter 48 sourates • À votre rythme
+                    </p>
+                </div>
+
+                <div id="monthlyPlanList"></div>
+            </div>
+        </div>
+
+        <!-- PLANNING -->
+        <div id="planning" class="tab-content">
+            <div class="section-box">
+                <div class="section-title">📅 Planning Quotidien</div>
+                
+                <div class="quote-box">
+                    "Ô vous qui croyez! Cherchez secours dans la patience et la prière. Allah est avec les patients."
+                    <br><em>- Sourate Al-Baqarah (2:153)</em>
+                </div>
+
+                <div class="section-box">
+                    <h3 style="color: #2E7D32; margin-bottom: 15px;">📋 Horaires fixes</h3>
+                    <div class="daily-item">
+                        <div>
+                            <div class="time">Mercredi 21h</div>
+                            <div style="font-size: 0.9em; color: #558B2F;">Cours de Tajwid + Devoir de récitation</div>
+                        </div>
+                    </div>
+                    <div class="daily-item">
+                        <div>
+                            <div class="time">Samedi</div>
+                            <div style="font-size: 0.9em; color: #558B2F;">Récitation avec Oustaz + Al-Akhdari</div>
+                        </div>
+                    </div>
+                    <div class="daily-item">
+                        <div>
+                            <div class="time">Dimanche</div>
+                            <div style="font-size: 0.9em; color: #558B2F;">Récitation avec Oustaz + Tafsir</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ÉTUDES -->
+        <div id="studies" class="tab-content">
+            <div class="section-box">
+                <div class="section-title">📚 Mes Études Islamiques</div>
+                
+                <div class="quote-box">
+                    "La recherche de la connaissance est une obligation pour tout musulman."
+                    <br><em>- Hadith rapporté par Ibn Majah</em>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                    <div class="progress-container">
+                        <h3 style="color: #2E7D32;">📘 Al-Akhdari (Fiqh Maliki)</h3>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar" style="width: 6.3%">Page 4/63</div>
+                        </div>
+                        <p style="color: #558B2F; margin-top: 10px;">📅 Étudié le samedi avec Oustaz</p>
+                        <div style="margin-top: 15px;">
+                            <label style="color: #2E7D32; font-weight: 600;">Page actuelle:</label>
+                            <input type="number" id="akhdariPage" class="form-input" value="4" min="1" max="63" style="margin-top: 5px;">
+                            <button class="btn-primary" style="margin-top: 10px;" onclick="updateAkhdari()">Mettre à jour</button>
+                        </div>
+                    </div>
+
+                    <div class="progress-container">
+                        <h3 style="color: #2E7D32;">📖 Tafsir (Exégèse)</h3>
+                        <p style="color: #558B2F; margin: 10px 0;">Actuellement: Sourate Al-Humazah (104)</p>
+                        <p style="color: #558B2F;">📅 Samedi ou Dimanche (alternance avec Al-Akhdari)</p>
+                    </div>
+                </div>
+
+                <!-- FIQH -->
+                <div class="progress-container" style="margin-top: 20px;">
+                    <h3 style="color: #2E7D32;">🕌 Fiqh Pratique</h3>
+                    <p style="color: #558B2F; margin: 10px 0;">Thèmes: Ablutions, Prière, Jeûne, Actes surérogatoires</p>
+                    <p style="color: #558B2F; margin-bottom: 15px;">📅 Toutes les 1-2 semaines selon disponibilité</p>
+                    
+                    <input type="text" id="fiqhNote" class="form-input" placeholder="Entrez votre note de Fiqh..." style="margin-bottom: 10px;">
+                    <button class="btn-primary" onclick="addFiqhNote()">➕ Ajouter une note</button>
+                    
+                    <div id="fiqhNotesList" style="margin-top: 15px;"></div>
+                </div>
+
+                <!-- HADITHS -->
+                <div class="progress-container" style="margin-top: 20px;">
+                    <h3 style="color: #2E7D32;">📜 Hadiths</h3>
+                    <p style="color: #558B2F; margin: 10px 0; margin-bottom: 15px;">Apprentissage occasionnel</p>
+                    
+                    <textarea id="hadithText" class="form-textarea" placeholder="Entrez le hadith..."></textarea>
+                    <button class="btn-primary" style="margin-top: 10px;" onclick="addHadith()">➕ Ajouter un hadith</button>
+                    
+                    <div id="hadithsList" style="margin-top: 15px;"></div>
+                </div>
+
+                <!-- TOUTES LES NOTES -->
+                <div class="section-box" style="margin-top: 25px;">
+                    <h3 style="color: #2E7D32; margin-bottom: 15px;">📝 Toutes mes notes</h3>
+                    <div id="studyNotes"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LIENS -->
+        <div id="links" class="tab-content">
+            <div class="section-box">
+                <div class="section-title">🎧 Mes Oustaz & Ressources</div>
+                
+                <div class="quote-box">
+                    "Écoutez le Coran avec attention et restez silencieux afin que vous obteniez miséricorde."
+                    <br><em>- Sourate Al-A'raf (7:204)</em>
+                </div>
+
+                <div class="links-section">
+                    <h3 style="color: #2E7D32; margin-bottom: 15px;">➕ Ajouter un lien</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Nom du récitateur/Oustaz</label>
+                            <input type="text" id="linkName" class="form-input" placeholder="Ex: Cheikh Mishary Rashid">
+                        </div>
+                        <div class="form-group">
+                            <label>Lien URL</label>
+                            <input type="url" id="linkUrl" class="form-input" placeholder="https://...">
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="addLink()">➕ Ajouter</button>
+                </div>
+
+                <div class="links-section" style="margin-top: 20px;">
+                    <h3 style="color: #2E7D32; margin-bottom: 15px;">🔗 Mes liens enregistrés</h3>
+                    <div id="linksList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let data = {
+            sourates: [],
+            links: [],
+            akhdariPage: 4,
+            fiqhNotes: [],
+            hadiths: [],
+            dailyProgress: {},
+            monthlyCompletion: {},
+            filter: 'all'
+        };
+
+        const souratesData = [
+            { num: 114, name: "An-Nās", verses: 6, status: "completed" },
+            { num: 113, name: "Al-Falaq", verses: 5, status: "pending" },
+            { num: 112, name: "Al-Ikhlāṣ", verses: 4, status: "completed" },
+            { num: 111, name: "Al-Masad", verses: 5, status: "pending" },
+            { num: 110, name: "An-Naṣr", verses: 3, status: "pending" },
+            { num: 109, name: "Al-Kāfirūn", verses: 6, status: "pending" },
+            { num: 108, name: "Al-Kawthar", verses: 3, status: "pending" },
+            { num: 107, name: "Al-Maʿūn", verses: 7, status: "pending" },
+            { num: 106, name: "Quraysh", verses: 4, status: "pending" },
+            { num: 105, name: "Al-Fīl", verses: 5, status: "pending" },
+            { num: 104, name: "Al-Humazah", verses: 9, status: "pending" },
+            { num: 103, name: "Al-ʿAsr", verses: 3, status: "pending" },
+            { num: 102, name: "At-Takāthur", verses: 8, status: "pending" },
+            { num: 101, name: "Al-Qāriʿah", verses: 11, status: "pending" },
+            { num: 100, name: "Al-ʿAdiyāt", verses: 11, status: "pending" },
+            { num: 99, name: "Az-Zalzalah", verses: 8, status: "pending" },
+            { num: 98, name: "Al-Bayyinah", verses: 8, status: "pending" },
+            { num: 97, name: "Al-Qadr", verses: 5, status: "pending" },
+            { num: 96, name: "Al-ʿAlaq", verses: 19, status: "pending" },
+            { num: 95, name: "At-Tīn", verses: 8, status: "pending" },
+            { num: 94, name: "Ash-Sharḥ", verses: 8, status: "pending" },
+            { num: 93, name: "Adh-Dhuha", verses: 11, status: "pending" },
+            { num: 92, name: "Al-Lail", verses: 21, status: "pending" },
+            { num: 91, name: "Ash-Shams", verses: 15, status: "pending" },
+            { num: 90, name: "Al-Balad", verses: 20, status: "pending" },
+            { num: 89, name: "Al-Fajr", verses: 30, status: "pending" },
+            { num: 88, name: "Al-Ghashiyah", verses: 26, status: "pending" },
+            { num: 87, name: "Al-Aʿlā", verses: 19, status: "pending" },
+            { num: 86, name: "At-Tāriq", verses: 17, status: "pending" },
+            { num: 85, name: "Al-Burooj", verses: 22, status: "pending" },
+            { num: 84, name: "Al-Inshiqāq", verses: 25, status: "pending" },
+            { num: 83, name: "Al-Mutaffifīn", verses: 36, status: "pending" },
+            { num: 82, name: "Al-Infitār", verses: 19, status: "pending" },
+            { num: 81, name: "At-Takwīr", verses: 29, status: "pending" },
+            { num: 80, name: "ʿAbasa", verses: 42, status: "pending" },
+            { num: 79, name: "An-Nāziʿāt", verses: 46, status: "pending" },
+            { num: 78, name: "An-Nabāʾ", verses: 40, status: "pending" },
+            { num: 77, name: "Al-Mursalāt", verses: 50, status: "pending" },
+            { num: 76, name: "Al-Insān", verses: 31, status: "pending" },
+            { num: 75, name: "Al-Qiyāmah", verses: 40, status: "pending" },
+            { num: 74, name: "Al-Muddaththir", verses: 56, status: "pending" },
+            { num: 73, name: "Al-Muzzammil", verses: 20, status: "pending" },
+            { num: 72, name: "Al-Jinn", verses: 28, status: "pending" },
+            { num: 71, name: "Nūḥ", verses: 28, status: "pending" },
+            { num: 70, name: "Al-Maʽārij", verses: 44, status: "pending" },
+            { num: 69, name: "Al-Haaqqa", verses: 52, status: "pending" },
+            { num: 68, name: "Al-Qalam", verses: 52, status: "pending" },
+            { num: 67, name: "Al-Mulk", verses: 30, status: "pending" }
+        ];
+
+        function generateMonthlyPlan() {
+            const months = [
+                { name: 'Mois 1', sourates: [] },
+                { name: 'Mois 2', sourates: [] },
+                { name: 'Mois 3', sourates: [] },
+                { name: 'Mois 4', sourates: [] },
+                { name: 'Mois 5', sourates: [] },
+                { name: 'Mois 6', sourates: [] },
+                { name: 'Mois 7', sourates: [] },
+                { name: 'Mois 8', sourates: [] },
+                { name: 'Mois 9', sourates: [] },
+                { name: 'Mois 10', sourates: [] },
+                { name: 'Mois 11', sourates: [] },
+                { name: 'Mois 12', sourates: [] }
+            ];
+
+            let sourateIndex = 0;
+            for (let i = 0; i < 12; i++) {
+                for (let j = 0; j < 4 && sourateIndex < souratesData.length; j++) {
+                    months[i].sourates.push(souratesData[sourateIndex]);
+                    sourateIndex++;
+                }
+            }
+
+            return months;
+        }
+
+        function renderMonthlyPlan() {
+            const plan = generateMonthlyPlan();
+            
+            const html = plan.map((month, index) => `
+                <div class="month-item">
+                    <div class="month-header">
+                        📅 ${month.name} - ${month.sourates.length} sourates
+                    </div>
+                    <div class="month-sourates">
+                        ${month.sourates.map(s => {
+                            const isCompleted = s.status === 'completed';
+                            return `
+                            <div class="month-sourate-item" style="${isCompleted ? 'background: #E8F5E9;' : ''}">
+                                <div>
+                                    <span style="font-weight: 600; color: #2E7D32;">${s.num}. ${s.name}</span>
+                                    <span style="color: #558B2F; font-size: 0.9em; margin-left: 10px;">${s.verses} versets</span>
+                                </div>
+                                <span style="font-size: 1.3em;">
+                                    ${isCompleted ? '✅' : '⬜'}
+                                </span>
+                            </div>
+                        `;
+                        }).join('')}
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('monthlyPlanList').innerHTML = html;
+            updateMonthlyProgress();
+        }
+
+        function updateMonthlyProgress() {
+            const plan = generateMonthlyPlan();
+            const totalMonths = plan.length;
+            let completedMonths = 0;
+            
+            plan.forEach(month => {
+                const completed = month.sourates.filter(s => s.status === 'completed').length;
+                if (completed >= month.sourates.length) {
+                    completedMonths++;
+                }
+            });
+            
+            const progress = Math.round((completedMonths / totalMonths) * 100);
+            const bar = document.getElementById('monthlyProgressBar');
+            if (bar) {
+                bar.style.width = progress + '%';
+                bar.textContent = `${completedMonths}/${totalMonths} mois`;
+            }
+        }
+
+        function loadData() {
+            const saved = localStorage.getItem('islamic_tracker_corrected');
+            if (saved) {
+                const savedData = JSON.parse(saved);
+                data = {...data, ...savedData};
+            }
+            if (!data.sourates || data.sourates.length === 0) {
+                data.sourates = souratesData;
+            }
+            if (!data.fiqhNotes) data.fiqhNotes = [];
+            if (!data.hadiths) data.hadiths = [];
+            if (!data.monthlyCompletion) data.monthlyCompletion = {};
+            render();
+        }
+
+        function saveData() {
+            localStorage.setItem('islamic_tracker_corrected', JSON.stringify(data));
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+            
+            if (tabName === 'monthly') {
+                renderMonthlyPlan();
+            }
+        }
+
+        function renderSourates() {
+            let filtered = data.sourates;
+            if (data.filter !== 'all') {
+                filtered = data.sourates.filter(s => s.status === data.filter);
+            }
+
+            const html = filtered.map(s => `
+                <div class="sourate-card ${s.status === 'completed' ? 'completed' : ''} ${s.status === 'progress' ? 'in-progress' : ''}" onclick="toggleSourate(${s.num})">
+                    <div class="sourate-header">
+                        <div class="sourate-number">${s.num}</div>
+                        <span class="sourate-status status-${s.status}">
+                            ${s.status === 'completed' ? '✅ Maîtrisée' : 
+                              s.status === 'progress' ? '📚 En cours' : 
+                              s.status === 'revision' ? '🔄 Révision' : '⏳ À venir'}
+                        </span>
+                    </div>
+                    <div class="sourate-name">${s.name}</div>
+                    <div class="sourate-verses">${s.verses} versets • ${Math.ceil(s.verses / 5)} jours (5 versets/jour)</div>
+                </div>
+            `).join('');
+
+            document.getElementById('souratesList').innerHTML = html || '<div class="empty-state">Aucune sourate dans cette catégorie</div>';
+        }
+
+        function toggleSourate(num) {
+            const sourate = data.sourates.find(s => s.num === num);
+            const statuses = ['pending', 'progress', 'revision', 'completed'];
+            const currentIndex = statuses.indexOf(sourate.status);
+            sourate.status = statuses[(currentIndex + 1) % statuses.length];
+            saveData();
+            render();
+            showNotif(`Sourate ${sourate.name} mise à jour !`);
+        }
+
+        function filterSourates(filter) {
+            data.filter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            renderSourates();
+        }
+
+        function addLink() {
+            const name = document.getElementById('linkName').value.trim();
+            const url = document.getElementById('linkUrl').value.trim();
+            
+            if (!name || !url) return showNotif('⚠️ Remplissez tous les champs');
+
+            data.links.push({
+                id: Date.now(),
+                name,
+                url,
+                createdAt: new Date().toISOString()
+            });
+
+            document.getElementById('linkName').value = '';
+            document.getElementById('linkUrl').value = '';
+            
+            saveData();
+            renderLinks();
+            showNotif('🎧 Lien ajouté !');
+        }
+
+        function editLink(id) {
+            const link = data.links.find(l => l.id === id);
+            const newName = prompt('Modifier le nom:', link.name);
+            if (newName === null) return;
+            const newUrl = prompt('Modifier l\'URL:', link.url);
+            if (newUrl === null) return;
+            
+            if (newName && newUrl) {
+                link.name = newName;
+                link.url = newUrl;
+                saveData();
+                renderLinks();
+                showNotif('✏️ Lien modifié !');
+            }
+        }
+
+        function deleteLink(id) {
+            data.links = data.links.filter(l => l.id !== id);
+            saveData();
+            renderLinks();
+            showNotif('🗑️ Lien supprimé');
+        }
+
+        function renderLinks() {
+            const html = data.links.length ? data.links.map(l => `
+                <div class="link-item">
+                    <span>🎧</span>
+                    <a href="${l.url}" target="_blank">${l.name}</a>
+                    <div style="display: flex; gap: 5px;">
+                        <button class="btn-small btn-check" onclick="editLink(${l.id})">✏️</button>
+                        <button class="btn-small btn-delete" onclick="deleteLink(${l.id})">🗑️</button>
+                    </div>
+                </div>
+            `).join('') : '<div class="empty-state">Aucun lien enregistré</div>';
+
+            document.getElementById('linksList').innerHTML = html;
+        }
+
+        function updateAkhdari() {
+            const page = parseInt(document.getElementById('akhdariPage').value);
+            if (page >= 1 && page <= 63) {
+                data.akhdariPage = page;
+                saveData();
+                updateStats();
+                showNotif(`📘 Al-Akhdari mis à jour: page ${page}/63`);
+            }
+        }
+
+        function addFiqhNote() {
+            const note = document.getElementById('fiqhNote').value.trim();
+            if (!note) return showNotif('⚠️ Entrez une note');
+            
+            data.fiqhNotes.push({
+                id: Date.now(),
+                content: note,
+                date: new Date().toISOString()
+            });
+            
+            document.getElementById('fiqhNote').value = '';
+            saveData();
+            renderFiqhNotes();
+            renderAllNotes();
+            showNotif('📝 Note de Fiqh ajoutée !');
+        }
+
+        function renderFiqhNotes() {
+            const html = data.fiqhNotes.length ? data.fiqhNotes.slice(-5).reverse().map(n => `
+                <div class="daily-item" style="margin-top: 10px;">
+                    <div>
+                        <div style="font-size: 0.9em; color: #558B2F;">${n.content}</div>
+                        <div style="font-size: 0.8em; color: #81C784; margin-top: 5px;">${new Date(n.date).toLocaleDateString('fr-FR')}</div>
+                    </div>
+                    <div style="display: flex; gap: 5px;">
+                        <button class="btn-small btn-check" onclick="editFiqhNote(${n.id})">✏️</button>
+                        <button class="btn-small btn-delete" onclick="deleteFiqhNote(${n.id})">🗑️</button>
+                    </div>
+                </div>
+            `).join('') : '';
+
+            document.getElementById('fiqhNotesList').innerHTML = html;
+        }
+
+        function editFiqhNote(id) {
+            const note = data.fiqhNotes.find(n => n.id === id);
+            const newContent = prompt('Modifier la note:', note.content);
+            if (newContent) {
+                note.content = newContent;
+                saveData();
+                renderFiqhNotes();
+                renderAllNotes();
+                showNotif('✏️ Note modifiée !');
+            }
+        }
+
+        function deleteFiqhNote(id) {
+            data.fiqhNotes = data.fiqhNotes.filter(n => n.id !== id);
+            saveData();
+            renderFiqhNotes();
+            renderAllNotes();
+            showNotif('🗑️ Note supprimée');
+        }
+
+        function addHadith() {
+            const hadith = document.getElementById('hadithText').value.trim();
+            if (!hadith) return showNotif('⚠️ Entrez un hadith');
+            
+            data.hadiths.push({
+                id: Date.now(),
+                content: hadith,
+                date: new Date().toISOString()
+            });
+            
+            document.getElementById('hadithText').value = '';
+            saveData();
+            renderHadiths();
+            renderAllNotes();
+            showNotif('📜 Hadith ajouté !');
+        }
+
+        function renderHadiths() {
+            const html = data.hadiths.length ? data.hadiths.slice(-5).reverse().map(h => `
+                <div class="daily-item" style="margin-top: 10px;">
+                    <div>
+                        <div style="font-size: 0.9em; color: #558B2F;">${h.content}</div>
+                        <div style="font-size: 0.8em; color: #81C784; margin-top: 5px;">${new Date(h.date).toLocaleDateString('fr-FR')}</div>
+                    </div>
+                    <div style="display: flex; gap: 5px;">
+                        <button class="btn-small btn-check" onclick="editHadith(${h.id})">✏️</button>
+                        <button class="btn-small btn-delete" onclick="deleteHadith(${h.id})">🗑️</button>
+                    </div>
+                </div>
+            `).join('') : '';
+
+            document.getElementById('hadithsList').innerHTML = html;
+        }
+
+        function editHadith(id) {
+            const hadith = data.hadiths.find(h => h.id === id);
+            const newContent = prompt('Modifier le hadith:', hadith.content);
+            if (newContent) {
+                hadith.content = newContent;
+                saveData();
+                renderHadiths();
+                renderAllNotes();
+                showNotif('✏️ Hadith modifié !');
+            }
+        }
+
+        function deleteHadith(id) {
+            data.hadiths = data.hadiths.filter(h => h.id !== id);
+            saveData();
+            renderHadiths();
+            renderAllNotes();
+            showNotif('🗑️ Hadith supprimé');
+        }
+
+        function markDailyDone(type) {
+            const today = new Date().toISOString().split('T')[0];
+            if (!data.dailyProgress[today]) {
+                data.dailyProgress[today] = {};
+            }
+            data.dailyProgress[today][type] = true;
+            saveData();
+            showNotif('✅ Marqué comme fait ! Qu\'Allah accepte vos efforts');
+            updateStats();
+        }
+
+        function renderAllNotes() {
+            const allNotes = [
+                ...data.fiqhNotes.map(n => ({...n, type: 'fiqh'})),
+                ...data.hadiths.map(h => ({...h, type: 'hadith'}))
+            ].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            const html = allNotes.length ? allNotes.slice(0, 10).map(n => `
+                <div class="daily-item">
+                    <div>
+                        <div style="font-weight: 600; color: #2E7D32;">${n.type === 'fiqh' ? '🕌 Fiqh' : '📜 Hadith'}</div>
+                        <div style="font-size: 0.9em; color: #558B2F; margin-top: 5px;">${n.content}</div>
+                        <div style="font-size: 0.8em; color: #81C784; margin-top: 5px;">${new Date(n.date).toLocaleDateString('fr-FR')}</div>
+                    </div>
+                </div>
+            `).join('') : '<div class="empty-state">Aucune note pour le moment</div>';
+
+            document.getElementById('studyNotes').innerHTML = html;
+        }
+
+        function updateStats() {
+            const completed = data.sourates.filter(s => s.status === 'completed').length;
+            const totalVerses = data.sourates.filter(s => s.status === 'completed').reduce((sum, s) => sum + s.verses, 0);
+            
+            document.getElementById('souraCompleted').textContent = `${completed}/48`;
+            document.getElementById('versesLearned').textContent = totalVerses;
+            document.getElementById('akhdariProgress').textContent = `${data.akhdariPage}/63`;
+
+            const progress = Math.round((completed / 48) * 100);
+            document.getElementById('mainProgressBar').style.width = progress + '%';
+            document.getElementById('mainProgressBar').textContent = progress + '%';
+
+            let streak = 0;
+            const dates = Object.keys(data.dailyProgress).sort().reverse();
+            const today = new Date();
+            const todayStr = today.toISOString().split('T')[0];
+            
+            for (let i = 0; i < 365; i++) {
+                const checkDate = new Date(todayStr);
+                checkDate.setDate(checkDate.getDate() - i);
+                const dateStr = checkDate.toISOString().split('T')[0];
+                
+                if (data.dailyProgress[dateStr]?.learning || data.dailyProgress[dateStr]?.revision) {
+                    streak++;
+                } else {
+                    break;
+                }
+            }
+            document.getElementById('daysStreak').textContent = streak;
+        }
+
+        function render() {
+            renderSourates();
+            renderLinks();
+            renderFiqhNotes();
+            renderHadiths();
+            renderAllNotes();
+            updateStats();
+        }
+
+        function showNotif(msg) {
+            const notif = document.createElement('div');
+            notif.className = 'notification';
+            notif.textContent = msg;
+            document.body.appendChild(notif);
+            setTimeout(() => notif.remove(), 3000);
+        }
+
+        loadData();
+    </script>
+</body>
+</html>
