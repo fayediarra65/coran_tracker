@@ -8,7 +8,7 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 50%, #E0F2F1 100%);
+            background: linear-gradient(135deg, #f0f9f4 0%, #e8f5e9 50%, #f1f8f4 100%);
             min-height: 100vh;
             padding: 20px;
             direction: ltr;
@@ -16,16 +16,16 @@
         .container {
             max-width: 1600px;
             margin: 0 auto;
-            background: #FAFFF8;
+            background: #ffffff;
             border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(46, 125, 50, 0.15);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
             padding: 30px;
         }
         .header {
             text-align: center;
             margin-bottom: 30px;
             padding: 40px;
-            background: linear-gradient(135deg, #66BB6A 0%, #43A047 100%);
+            background: linear-gradient(135deg, #81c784 0%, #66bb6a 100%);
             border-radius: 15px;
             color: white;
             position: relative;
@@ -40,14 +40,14 @@
         .header .subtitle { font-size: 1.1em; opacity: 0.95; margin-top: 10px; }
         
         .quote-box {
-            background: white;
+            background: #f8fdf9;
             padding: 20px;
             border-radius: 12px;
-            border-left: 4px solid #66BB6A;
+            border-left: 4px solid #81c784;
             margin-bottom: 25px;
             font-style: italic;
-            color: #2E7D32;
-            box-shadow: 0 2px 8px rgba(46, 125, 50, 0.1);
+            color: #4a5568;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
         }
         .quote-box::before {
             content: '💚 ';
@@ -64,19 +64,19 @@
             background: white;
             padding: 25px;
             border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.1);
-            border-top: 4px solid #66BB6A;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            border-top: 4px solid #81c784;
             text-align: center;
         }
         .stat-card .icon { font-size: 2.5em; margin-bottom: 10px; }
         .stat-card .number {
             font-size: 2.2em;
             font-weight: bold;
-            color: #2E7D32;
+            color: #66bb6a;
             margin-bottom: 5px;
         }
         .stat-card .label {
-            color: #558B2F;
+            color: #6c757d;
             font-size: 0.95em;
         }
         
@@ -84,7 +84,7 @@
             display: flex;
             gap: 10px;
             margin-bottom: 25px;
-            border-bottom: 2px solid #C8E6C9;
+            border-bottom: 2px solid #e0f2f1;
             flex-wrap: wrap;
         }
         .tab {
@@ -94,14 +94,14 @@
             cursor: pointer;
             font-size: 1em;
             font-weight: 600;
-            color: #558B2F;
+            color: #6c757d;
             border-bottom: 3px solid transparent;
             transition: all 0.3s;
         }
         .tab.active { 
-            color: #2E7D32; 
-            border-bottom-color: #66BB6A;
-            background: #F1F8E9;
+            color: #66bb6a; 
+            border-bottom-color: #81c784;
+            background: #f1f8f4;
         }
         .tab-content { display: none; }
         .tab-content.active { display: block; }
@@ -110,13 +110,13 @@
             background: white;
             padding: 25px;
             border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
             margin-bottom: 25px;
-            border-left: 5px solid #66BB6A;
+            border-left: 5px solid #81c784;
         }
         .section-title {
             font-size: 1.5em;
-            color: #2E7D32;
+            color: #4a5568;
             margin-bottom: 20px;
             display: flex;
             align-items: center;
@@ -124,13 +124,13 @@
         }
         
         .progress-container {
-            background: #E8F5E9;
+            background: #f8fdf9;
             border-radius: 12px;
             padding: 20px;
             margin-bottom: 20px;
         }
         .progress-bar-wrapper {
-            background: #C8E6C9;
+            background: #e0f2f1;
             height: 30px;
             border-radius: 15px;
             overflow: hidden;
@@ -138,7 +138,7 @@
         }
         .progress-bar {
             height: 100%;
-            background: linear-gradient(90deg, #66BB6A 0%, #43A047 100%);
+            background: linear-gradient(90deg, #81c784 0%, #66bb6a 100%);
             transition: width 0.5s ease;
             display: flex;
             align-items: center;
@@ -157,22 +157,22 @@
             background: white;
             padding: 20px;
             border-radius: 12px;
-            border: 2px solid #C8E6C9;
+            border: 2px solid #e0f2f1;
             transition: all 0.3s;
             cursor: pointer;
         }
         .sourate-card:hover {
-            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.2);
+            box-shadow: 0 5px 15px rgba(129, 199, 132, 0.2);
             transform: translateY(-3px);
-            border-color: #66BB6A;
+            border-color: #5a845c;
         }
         .sourate-card.completed {
-            background: #E8F5E9;
-            border-color: #66BB6A;
+            background: #f1f8f4;
+            border-color: #5a845c;
         }
         .sourate-card.in-progress {
-            background: #FFF9C4;
-            border-color: #FDD835;
+            background: #fff9e6;
+            border-color: #ffc107;
         }
         .sourate-header {
             display: flex;
@@ -183,16 +183,16 @@
         .sourate-number {
             font-size: 1.5em;
             font-weight: bold;
-            color: #66BB6A;
+            color: #66bb6a;
         }
         .sourate-name {
             font-size: 1.2em;
             font-weight: 600;
-            color: #2E7D32;
+            color: #4a5568;
             margin-bottom: 8px;
         }
         .sourate-verses {
-            color: #558B2F;
+            color: #6c757d;
             font-size: 0.9em;
         }
         .sourate-status {
@@ -201,19 +201,19 @@
             font-size: 0.85em;
             font-weight: 600;
         }
-        .status-completed { background: #66BB6A; color: white; }
-        .status-progress { background: #FDD835; color: #6B4532; }
+        .status-completed { background: #81c784; color: white; }
+        .status-progress { background: #ffc107; color: #6B4532; }
         .status-pending { background: #E0E0E0; color: #666; }
-        .status-revision { background: #81C784; color: white; }
+        .status-revision { background: #a5d6a7; color: white; }
         
         .monthly-plan {
-            background: #F1F8E9;
+            background: #f8fdf9;
             padding: 20px;
             border-radius: 12px;
             margin-bottom: 20px;
         }
         .monthly-plan h3 {
-            color: #2E7D32;
+            color: #4a5568;
             margin-bottom: 15px;
         }
         .month-item {
@@ -221,11 +221,11 @@
             padding: 20px;
             border-radius: 12px;
             margin-bottom: 15px;
-            border-left: 4px solid #66BB6A;
+            border-left: 4px solid #81c784;
         }
         .month-header {
             font-weight: bold;
-            color: #2E7D32;
+            color: #4a5568;
             font-size: 1.2em;
             margin-bottom: 10px;
         }
@@ -239,18 +239,18 @@
             justify-content: space-between;
             align-items: center;
             padding: 10px;
-            background: #F1F8E9;
+            background: #f8fdf9;
             border-radius: 8px;
         }
         
         .daily-plan {
-            background: #F1F8E9;
+            background: #f8fdf9;
             padding: 20px;
             border-radius: 12px;
             margin-bottom: 20px;
         }
         .daily-plan h3 {
-            color: #2E7D32;
+            color: #4a5568;
             margin-bottom: 15px;
         }
         .daily-item {
@@ -261,11 +261,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-left: 4px solid #66BB6A;
+            border-left: 4px solid #81c784;
         }
         .daily-item .time {
             font-weight: bold;
-            color: #66BB6A;
+            color: #558057;
             font-size: 1.1em;
         }
         
@@ -278,24 +278,24 @@
         .form-group { display: flex; flex-direction: column; gap: 5px; }
         .form-group label { 
             font-weight: 600; 
-            color: #2E7D32; 
+            color: #4a5568; 
             font-size: 0.9em;
         }
         .form-input, .form-select, .form-textarea {
             padding: 12px;
-            border: 2px solid #C8E6C9;
+            border: 2px solid #e0f2f1;
             border-radius: 10px;
             font-size: 1em;
             background: white;
         }
         .form-input:focus, .form-select:focus, .form-textarea:focus {
             outline: none;
-            border-color: #66BB6A;
+            border-color: #81c784;
         }
         .form-textarea { min-height: 80px; resize: vertical; }
         
         .btn-primary {
-            background: linear-gradient(135deg, #66BB6A 0%, #43A047 100%);
+            background: linear-gradient(135deg, #81c784 0%, #66bb6a 100%);
             color: white;
             border: none;
             padding: 12px 30px;
@@ -308,7 +308,7 @@
         }
         .btn-primary:hover { 
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+            box-shadow: 0 5px 15px rgba(129, 199, 132, 0.4);
         }
         
         .btn-small {
@@ -320,8 +320,8 @@
             font-weight: 600;
             transition: all 0.2s;
         }
-        .btn-done { background: #66BB6A; color: white; }
-        .btn-check { background: #81C784; color: white; }
+        .btn-done { background: #81c784; color: white; }
+        .btn-check { background: #a5d6a7; color: white; }
         .btn-delete { background: #EF5350; color: white; }
         .btn-small:hover { transform: scale(1.05); }
         
@@ -329,41 +329,41 @@
             background: white;
             padding: 20px;
             border-radius: 12px;
-            border: 2px solid #C8E6C9;
+            border: 2px solid #e0f2f1;
         }
         .link-item {
             display: flex;
             align-items: center;
             gap: 15px;
             padding: 15px;
-            background: #F1F8E9;
+            background: #f8fdf9;
             border-radius: 8px;
             margin-bottom: 10px;
             transition: all 0.2s;
         }
         .link-item:hover {
-            background: #E8F5E9;
+            background: #e0f2f1;
             transform: translateX(5px);
         }
         .link-item a {
-            color: #2E7D32;
+            color: #4a5568;
             text-decoration: none;
             font-weight: 600;
             flex: 1;
         }
         .link-item a:hover {
-            color: #66BB6A;
+            color: #66bb6a;
         }
         
         .notification {
             position: fixed;
             top: 20px;
             right: 20px;
-            background: linear-gradient(135deg, #66BB6A 0%, #43A047 100%);
+            background: linear-gradient(135deg, #81c784 0%, #66bb6a 100%);
             color: white;
             padding: 20px 30px;
             border-radius: 12px;
-            box-shadow: 0 5px 20px rgba(46, 125, 50, 0.4);
+            box-shadow: 0 5px 20px rgba(129, 199, 132, 0.4);
             z-index: 1000;
             animation: slideIn 0.3s ease;
         }
@@ -375,15 +375,15 @@
         .empty-state {
             text-align: center;
             padding: 60px 20px;
-            color: #81C784;
+            color: #a5d6a7;
             font-style: italic;
         }
         
         .filter-btn {
             padding: 8px 20px;
-            border: 2px solid #66BB6A;
+            border: 2px solid #5d915f;
             background: white;
-            color: #66BB6A;
+            color: #78bc7c;
             border-radius: 20px;
             cursor: pointer;
             font-weight: 600;
@@ -393,7 +393,7 @@
         }
         .filter-btn:hover { transform: scale(1.05); }
         .filter-btn.active { 
-            background: #66BB6A;
+            background: #81c784;
             color: white;
         }
         
@@ -453,11 +453,11 @@
             <div class="section-box">
                 <div class="section-title">🎯 Objectif: Maîtriser les sourates 114 à 67</div>
                 <div class="progress-container">
-                    <h3 style="color: #2E7D32; margin-bottom: 10px;">Progression générale</h3>
+                    <h3 style="color: #4a5568; margin-bottom: 10px;">Progression générale</h3>
                     <div class="progress-bar-wrapper">
                         <div class="progress-bar" id="mainProgressBar" style="width: 4%">4%</div>
                     </div>
-                    <p style="color: #558B2F; text-align: center;">
+                    <p style="color: #6c757d; text-align: center;">
                         2 sourates maîtrisées • 46 restantes • À votre rythme (4 sourates/mois)
                     </p>
                 </div>
@@ -473,15 +473,15 @@
                 <div class="daily-plan">
                     <div class="daily-item">
                         <div>
-                            <div style="font-weight: 600; color: #2E7D32;">📖 Apprentissage</div>
-                            <div style="font-size: 0.9em; color: #558B2F;">5 versets de Al-Masad (111)</div>
+                            <div style="font-weight: 600; color: #4a5568;">📖 Apprentissage</div>
+                            <div style="font-size: 0.9em; color: #6c757d;">5 versets de Al-Masad (111)</div>
                         </div>
                         <button class="btn-small btn-check" onclick="markDailyDone('learning')">✓ Fait</button>
                     </div>
                     <div class="daily-item">
                         <div>
-                            <div style="font-weight: 600; color: #2E7D32;">🔄 Révision</div>
-                            <div style="font-size: 0.9em; color: #558B2F;">An-Nās (114) et Al-Ikhlāṣ (112)</div>
+                            <div style="font-weight: 600; color: #4a5568;">🔄 Révision</div>
+                            <div style="font-size: 0.9em; color: #6c757d;">An-Nās (114) et Al-Ikhlāṣ (112)</div>
                         </div>
                         <button class="btn-small btn-check" onclick="markDailyDone('revision')">✓ Fait</button>
                     </div>
@@ -520,11 +520,11 @@
                 </div>
 
                 <div class="progress-container">
-                    <h3 style="color: #2E7D32;">📊 Progression mensuelle</h3>
+                    <h3 style="color: #4a5568;">📊 Progression mensuelle</h3>
                     <div class="progress-bar-wrapper">
                         <div class="progress-bar" id="monthlyProgressBar" style="width: 0%">0/12 mois</div>
                     </div>
-                    <p style="color: #558B2F; text-align: center; margin-top: 10px;">
+                    <p style="color: #6c757d; text-align: center; margin-top: 10px;">
                         12 mois pour compléter 48 sourates • À votre rythme
                     </p>
                 </div>
@@ -544,23 +544,23 @@
                 </div>
 
                 <div class="section-box">
-                    <h3 style="color: #2E7D32; margin-bottom: 15px;">📋 Horaires fixes</h3>
+                    <h3 style="color: #4a5568; margin-bottom: 15px;">📋 Horaires fixes</h3>
                     <div class="daily-item">
                         <div>
                             <div class="time">Mercredi 21h</div>
-                            <div style="font-size: 0.9em; color: #558B2F;">Cours de Tajwid + Devoir de récitation</div>
+                            <div style="font-size: 0.9em; color: #6c757d;">Cours de Tajwid + Devoir de récitation</div>
                         </div>
                     </div>
                     <div class="daily-item">
                         <div>
                             <div class="time">Samedi</div>
-                            <div style="font-size: 0.9em; color: #558B2F;">Récitation avec Oustaz + Al-Akhdari</div>
+                            <div style="font-size: 0.9em; color: #6c757d;">Récitation avec Oustaz + Al-Akhdari</div>
                         </div>
                     </div>
                     <div class="daily-item">
                         <div>
                             <div class="time">Dimanche</div>
-                            <div style="font-size: 0.9em; color: #558B2F;">Récitation avec Oustaz + Tafsir</div>
+                            <div style="font-size: 0.9em; color: #6c757d;">Récitation avec Oustaz + Tafsir</div>
                         </div>
                     </div>
                 </div>
@@ -579,30 +579,30 @@
 
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
                     <div class="progress-container">
-                        <h3 style="color: #2E7D32;">📘 Al-Akhdari (Fiqh Maliki)</h3>
+                        <h3 style="color: #495057;">📘 Al-Akhdari (Fiqh Maliki)</h3>
                         <div class="progress-bar-wrapper">
                             <div class="progress-bar" style="width: 6.3%">Page 4/63</div>
                         </div>
-                        <p style="color: #558B2F; margin-top: 10px;">📅 Étudié le samedi avec Oustaz</p>
+                        <p style="color: #6c757d; margin-top: 10px;">📅 Étudié le samedi avec Oustaz</p>
                         <div style="margin-top: 15px;">
-                            <label style="color: #2E7D32; font-weight: 600;">Page actuelle:</label>
+                            <label style="color: #495057; font-weight: 600;">Page actuelle:</label>
                             <input type="number" id="akhdariPage" class="form-input" value="4" min="1" max="63" style="margin-top: 5px;">
                             <button class="btn-primary" style="margin-top: 10px;" onclick="updateAkhdari()">Mettre à jour</button>
                         </div>
                     </div>
 
                     <div class="progress-container">
-                        <h3 style="color: #2E7D32;">📖 Tafsir (Exégèse)</h3>
-                        <p style="color: #558B2F; margin: 10px 0;">Actuellement: Sourate Al-Humazah (104)</p>
-                        <p style="color: #558B2F;">📅 Samedi ou Dimanche (alternance avec Al-Akhdari)</p>
+                        <h3 style="color: #495057;">📖 Tafsir (Exégèse)</h3>
+                        <p style="color: #6c757d; margin: 10px 0;">Actuellement: Sourate Al-Humazah (104)</p>
+                        <p style="color: #6c757d;">📅 Samedi ou Dimanche (alternance avec Al-Akhdari)</p>
                     </div>
                 </div>
 
                 <!-- FIQH -->
                 <div class="progress-container" style="margin-top: 20px;">
-                    <h3 style="color: #2E7D32;">🕌 Fiqh Pratique</h3>
-                    <p style="color: #558B2F; margin: 10px 0;">Thèmes: Ablutions, Prière, Jeûne, Actes surérogatoires</p>
-                    <p style="color: #558B2F; margin-bottom: 15px;">📅 Toutes les 1-2 semaines selon disponibilité</p>
+                    <h3 style="color: #495057;">🕌 Fiqh Pratique</h3>
+                    <p style="color: #6c757d; margin: 10px 0;">Thèmes: Ablutions, Prière, Jeûne, Actes surérogatoires</p>
+                    <p style="color: #6c757d; margin-bottom: 15px;">📅 Toutes les 1-2 semaines selon disponibilité</p>
                     
                     <input type="text" id="fiqhNote" class="form-input" placeholder="Entrez votre note de Fiqh..." style="margin-bottom: 10px;">
                     <button class="btn-primary" onclick="addFiqhNote()">➕ Ajouter une note</button>
@@ -612,8 +612,8 @@
 
                 <!-- HADITHS -->
                 <div class="progress-container" style="margin-top: 20px;">
-                    <h3 style="color: #2E7D32;">📜 Hadiths</h3>
-                    <p style="color: #558B2F; margin: 10px 0; margin-bottom: 15px;">Apprentissage occasionnel</p>
+                    <h3 style="color: #495057;">📜 Hadiths</h3>
+                    <p style="color: #6c757d; margin: 10px 0; margin-bottom: 15px;">Apprentissage occasionnel</p>
                     
                     <textarea id="hadithText" class="form-textarea" placeholder="Entrez le hadith..."></textarea>
                     <button class="btn-primary" style="margin-top: 10px;" onclick="addHadith()">➕ Ajouter un hadith</button>
@@ -623,7 +623,15 @@
 
                 <!-- TOUTES LES NOTES -->
                 <div class="section-box" style="margin-top: 25px;">
-                    <h3 style="color: #2E7D32; margin-bottom: 15px;">📝 Toutes mes notes</h3>
+                    <h3 style="color: #495057; margin-bottom: 15px;">📝 Toutes mes notes</h3>
+                    <div id="studyNotes"></div>
+                </div>
+                    <div id="hadithsList" style="margin-top: 15px;"></div>
+                </div>
+
+                <!-- TOUTES LES NOTES -->
+                <div class="section-box" style="margin-top: 25px;">
+                    <h3 style="color: #679e6a; margin-bottom: 15px;">📝 Toutes mes notes</h3>
                     <div id="studyNotes"></div>
                 </div>
             </div>
@@ -640,7 +648,7 @@
                 </div>
 
                 <div class="links-section">
-                    <h3 style="color: #2E7D32; margin-bottom: 15px;">➕ Ajouter un lien</h3>
+                    <h3 style="color: #3e7941; margin-bottom: 15px;">➕ Ajouter un lien</h3>
                     <div class="form-grid">
                         <div class="form-group">
                             <label>Nom du récitateur/Oustaz</label>
